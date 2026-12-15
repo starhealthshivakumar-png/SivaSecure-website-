@@ -24,18 +24,21 @@ PALE = "#F4F7FC"
 TEXT = "#24344D"
 
 
+
 def image_path(filename: str) -> str:
-    """Return an image path and show a clear error if an asset is missing."""
-    path = IMAGE_DIR / filename
-    if not path.exists():
-        st.error(f"Required image not found: images/{filename}")
-        st.stop()
-    return str(path)
+    """Find images in either the images folder or repository root."""
+    possible_paths = [
+        IMAGE_DIR / filename,
+        BASE_DIR / filename,
+        IMAGE_DIR / "images" / filename,
+    ]
 
+    for path in possible_paths:
+        if path.exists():
+            return str(path)
 
-def whatsapp_link(message: str) -> str:
-    """Build a WhatsApp click-to-chat link with a prefilled message."""
-    return "https://wa.me/919030669849?text=" + quote(message)
+    st.error(f"Required image not found: {filename}")
+    st.stop()
 
 
 # -------------------- DESIGN SYSTEM --------------------
