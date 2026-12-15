@@ -2,6 +2,10 @@ from pathlib import Path
 from urllib.parse import quote
 import streamlit as st
 
+def whatsapp_link(message):
+    phone = "919030669849"
+    encoded_message = quote(message)
+    return f"https://wa.me/{phone}?text={encoded_message}"
 # ==========================================================
 # SIVASECURE | INSURANCE & INVESTMENT SERVICES
 # Premium, responsive Streamlit business landing page
